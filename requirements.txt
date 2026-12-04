@@ -1,0 +1,9 @@
+faster-whisper==1.2.1
+noisereduce==3.0.3
+DeepFilterNet==0.5.6
+torch==2.8.0
+torchaudio==2.8.0
+numpy==1.26.4
+scipy==1.13.1
+pydub==0.25.1
+pillow==10.4.0
