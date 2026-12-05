@@ -41,6 +41,27 @@ No las reinstales si ya están.
 
 Para ejecutar los scripts de Python usa `./venv/bin/python`, menos `pose.py`, que usa `./venv-pose/bin/python`.
 
+## Kit de motion graphics
+
+En `src/kit/` hay animaciones listas. Úsalas antes de programar una nueva, importando desde `./kit` en una composición de `src/`.
+
+| Componente | Para qué | Datos principales |
+|---|---|---|
+| `Titulo` | Título de entrada | `texto`, `antetitulo`, `posicion` (`centro` o `arriba`) |
+| `Rotulo` | Nombre y cargo abajo | `nombre`, `cargo`, `abajo` |
+| `Subtitulos` | Subtítulos palabra por palabra | `datos` (el `transcript.json`), `desde`, `palabrasPorFrase`, `abajo` |
+| `Cifra` | Número que cuenta | `valor`, `etiqueta`, `prefijo`, `sufijo`, `decimales` |
+| `Cierre` | Pantalla final con llamado a la acción | `titulo`, `boton`, `cuenta` |
+| `Transicion` | Cortina que tapa un corte | ninguno |
+| `BarraProgreso` | Avance del video | `posicion` (`arriba` o `abajo`) |
+
+- Cada pieza va dentro de una `<Sequence>`, que decide cuándo entra y cuándo sale. `BarraProgreso` va fuera.
+- `Transicion` dura 20 cuadros y empieza 10 antes del corte.
+- `Subtitulos`: `import datos from '../transcript.json'`; `desde` es el mismo `startFrom` del video. Corrige en el JSON las palabras mal transcritas.
+- Colores y tipografía: solo en `src/kit/tema.jsx`. Pregunta a la persona los de su marca.
+- `Cifra` y `Cierre` usan solo datos que la persona te haya dado: no inventes cifras ni cuentas.
+- Para enseñarle las piezas: `npm run render -- src/index.jsx MuestraKit out/muestra-kit.mp4`. El código de ejemplo está en `src/kit/Muestra.jsx`.
+
 ## Mejorar la voz
 
 1. `npx remotion ffmpeg -i public/video.mp4 -vn -ac 1 -ar 48000 -c:a pcm_s16le voz48.wav`
@@ -67,4 +88,4 @@ Para ejecutar los scripts de Python usa `./venv/bin/python`, menos `pose.py`, qu
 - Los videos, audios e imágenes van en `public/` y se referencian con `staticFile()`. No se suben al repositorio.
 - Muéstrale a la persona un video de muestra y espera su aprobación antes de exportar la versión final.
 - No subas a GitHub videos, audios, imágenes, transcripciones ni claves.
-- `src/Root.jsx` empieza con una sola composición vacía (`Nuevo`, 1080x1920 a 30 fps). Crea cada reel como un componente nuevo en `src/` y regístralo ahí.
+- `src/Root.jsx` empieza con una composición vacía (`Nuevo`, 1080x1920 a 30 fps) y la de ejemplo del kit (`MuestraKit`). Crea cada reel como un componente nuevo en `src/` y regístralo ahí.

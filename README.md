@@ -3,6 +3,7 @@
 Paquete con las herramientas para editar video:
 
 - **Remotion**: crea y exporta videos con código (React).
+- **Kit de motion graphics**: subtítulos animados, títulos, rótulos, cifras, cierre, transición y barra de progreso.
 - **faster-whisper**: transcribe el audio con tiempos por palabra.
 - **DeepFilterNet y noisereduce**: limpian el ruido de la voz.
 - **MediaPipe** (Google): detecta la postura para marcar líneas y ángulos sobre ejercicios.
